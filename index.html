@@ -22,22 +22,24 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
-  // The 3D page for devices that can carry it; a still one for everyone else
-  // (no JavaScript, reduced motion, data saver, old or weak hardware). Decided
+  // The 3D page for computers that can carry it; a still one, with pictures of the
+  // same thing, for phones and tablets and everyone else (no JavaScript, reduced
+  // motion, data saver, old or weak hardware). Decided
   // before the first paint, so nothing jumps. ?3d=0 and ?3d=1 choose by hand.
   (function () {
     var d = document.documentElement, n = navigator, c = n.connection || {}, q = /[?&]3d=([01])\b/.exec(location.search);
     d.classList.add('js');
     var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window && 'noModule' in HTMLScriptElement.prototype
-      && !c.saveData && !/(^|-)2g$|^3g$/.test(c.effectiveType || '') && !(n.deviceMemory < 3) && !(n.hardwareConcurrency < 4);
+      && !c.saveData && !/(^|-)2g$|^3g$/.test(c.effectiveType || '') && !(n.deviceMemory < 3) && !(n.hardwareConcurrency < 4)
+      && !matchMedia('(hover: none) and (pointer: coarse), (max-width: 760px)').matches && Math.min(screen.width, screen.height) >= 700;
     if (q) ok = q[1] === '1';
     if (ok) d.classList.add('is3d');
   })();
 </script>
 <link rel="preload" as="image" href="/assets/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/hero-tall.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/home.css?v=248298c0">
-<script src="/assets/home.js?v=d8f64d72" type="module"></script>
+<link rel="preload" as="image" href="/assets/stills/hero.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/home.css?v=b89b799a">
+<script src="/assets/home.js?v=9cb5f278" type="module"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://unitable.net/#site", "url": "https://unitable.net/", "name": "Unitable", "inLanguage": "en-AU"}, {"@type": "MobileApplication", "name": "Unitable", "url": "https://unitable.net/", "description": "A timetable app for university students: classes, deadlines, free rooms and when your friends are free. Launching at ANU, built for every university.", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, macOS", "installUrl": "https://testflight.apple.com/join/YDuWd1f5", "image": "https://unitable.net/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which universities does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "ANU first. Unitable is built so other universities can be added, so tell us where you study if you’d like yours next."}}, {"@type": "Question", "name": "Is it made by ANU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Unitable is an independent app made by an ANU student. It isn’t affiliated with or endorsed by the Australian National University."}}, {"@type": "Question", "name": "How does it get my timetable?", "acceptedAnswer": {"@type": "Answer", "text": "MyTimetable and Canvas both give every student a private calendar link. You sign in once inside Unitable, it finds those links, and it checks them for changes from then on."}}, {"@type": "Question", "name": "How do I join the beta?", "acceptedAnswer": {"@type": "Answer", "text": "Unitable is on TestFlight, Apple’s app for trying apps before they’re on the App Store. Tap “Get the beta” on your iPhone or Mac. If you don’t have TestFlight yet, the App Store will offer it first; then install Unitable from it."}}, {"@type": "Question", "name": "Is there an Android version?", "acceptedAnswer": {"@type": "Answer", "text": "It’s coming. iPhone and Mac are first."}}, {"@type": "Question", "name": "Can my friends see my timetable?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you let them. When you add a friend you choose what they see: nothing, just when you’re busy, or your whole timetable, and you can change it any time. Joining a group shares when you’re free and busy with the people in it."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Unitable is free. The one paid extra is an optional calendar link, $2.99 a year, if you also want your classes in another calendar app."}}]}]}</script>
 </head>
 <body id="top">
@@ -66,7 +68,7 @@
   <div class="hero-pin">
     <picture class="poster" aria-hidden="true">
       <source media="(min-aspect-ratio: 1/1)" srcset="/assets/hero-wide.webp" width="1920" height="1200">
-      <img src="/assets/hero-tall.webp" alt="" width="900" height="1948" fetchpriority="high" decoding="async">
+      <img src="/assets/stills/hero.webp" alt="" width="1640" height="2104" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Public beta · iPhone and Mac</p>
@@ -91,7 +93,7 @@
         <p class="sub">Connect MyTimetable and Canvas once. Every class lands where it belongs, as long as it really is, and moves when your uni moves it.</p>
         <ul class="facts"><li>Long days and gaps at a glance</li><li>Weeks, breaks and exams built in</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/week.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Unitable’s week view: classes as coloured blocks from Monday to Friday"></figure></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/week.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable’s week view: classes as coloured blocks from Monday to Friday"></figure></div>
     </article>
     <article class="chapter" id="today" data-name="Today" data-c="#6e9dff" style="--c:#6e9dff" aria-labelledby="today-title">
       <div class="copy">
@@ -100,16 +102,16 @@
         <p class="sub">The answer’s at the top: what’s on, how long is left and where to go next. The white line is now, and it moves through your day with you.</p>
         <ul class="facts"><li>Every room a tap from directions</li><li>Free time shows who’s free with you</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/today.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Unitable’s Today screen: COMP1100 ends in 19 minutes, with the day’s classes and free time below"></figure></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/today.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable’s Today screen: COMP1100 ends in 19 minutes, with the day’s classes and free time below"></figure></div>
     </article>
-    <article class="chapter left two" id="due" data-name="Due" data-c="#ff6259" data-stages="2" style="--c:#ff6259" aria-labelledby="due-title">
+    <article class="chapter left" id="due" data-name="Due" data-c="#ff6259" data-stages="2" style="--c:#ff6259" aria-labelledby="due-title">
       <div class="copy">
         <p class="kicker">Due dates and assessments</p>
         <h2 id="due-title">Nothing sneaks up on you.</h2>
         <p class="sub">Every assignment, quiz and lab from Canvas, soonest first. And when a test lands on a lecture, the test takes its place on your timetable.</p>
         <ul class="facts"><li>Filter by course</li><li>Tick things off as you go</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/due.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The Due screen: what’s due next, then everything in the next seven days"></figure><figure class="shot"><img src="/assets/shots/s/assess.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Thursday’s timetable, where a maths assessment takes the place of the lecture at the same time"></figure></div>
+      <div class="art row"><figure class="shot"><img src="/assets/stills/due.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="The Due screen: what’s due next, then everything in the next seven days"></figure><figure class="shot"><img src="/assets/stills/assess.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Thursday’s timetable, where a maths assessment takes the place of the lecture at the same time"></figure></div>
     </article>
     <article class="chapter" id="rooms" data-name="Rooms" data-c="#dcbc8e" style="--c:#dcbc8e" aria-labelledby="rooms-title">
       <div class="copy">
@@ -118,7 +120,7 @@
         <p class="sub">See which rooms are free now or later today, how many people they seat and how long you’ve got before someone walks in.</p>
         <ul class="facts"><li>Search any building</li><li>Book a library study room</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/rooms.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The Rooms screen: buildings with free rooms right now"></figure></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/rooms.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="The Rooms screen: buildings with free rooms right now"></figure></div>
     </article>
     <article class="chapter left" id="friends" data-name="Friends" data-c="#63d5e5" style="--c:#63d5e5" aria-labelledby="friends-title">
       <div class="copy">
@@ -127,7 +129,7 @@
         <p class="sub">Add your friends and you’ll know who’s free right now, and when you all are. No more timetable screenshots in the group chat.</p>
         <ul class="facts"><li>Add with a code or uni email</li><li>You choose what each friend sees</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/friends.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The Friends screen: who’s free now, and everyone’s day side by side"></figure></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/friends.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="The Friends screen: who’s free now, and everyone’s day side by side"></figure></div>
     </article>
     <article class="chapter" id="nudge" data-name="Nudge" data-c="#63d5e5" style="--c:#63d5e5" aria-labelledby="nudge-title">
       <div class="copy">
@@ -136,7 +138,7 @@
         <p class="sub">One tap and their phone buzzes. They tap it and see when you’re both free.</p>
         <ul class="facts"><li>Can’t be spammed</li><li>Turn them off any time</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/friend.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A friend’s page in Unitable, with the Nudge button"></figure><div class="cards" aria-hidden="true"><div class="card"><img src="/assets/app-icon.webp" width="42" height="42" alt="" loading="lazy"><div><b>Priya Nair nudged you</b><span>Tap to see when you’re both free.</span></div></div></div></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/nudge.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="A friend’s page in Unitable, with the Nudge button, and a notification: Priya Nair nudged you"></figure></div>
     </article>
     <article class="chapter left" id="groups" data-name="Groups" data-c="#be9cff" style="--c:#be9cff" aria-labelledby="groups-title">
       <div class="copy">
@@ -145,7 +147,7 @@
         <p class="sub">Make a group for your study crew, club or flatmates. Unitable finds the hours you’re all free, and whatever you plan lands on everyone’s timetable.</p>
         <ul class="facts"><li>Join with a code</li><li>Everyone says if they’re going</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/group.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A group’s page: upcoming events and the hours everyone’s free"></figure></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/group.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="A group’s page: upcoming events and the hours everyone’s free"></figure></div>
     </article>
     <article class="chapter" id="alerts" data-name="Alerts" data-c="#ffb866" style="--c:#ffb866" aria-labelledby="alerts-title">
       <div class="copy">
@@ -154,7 +156,7 @@
         <p class="sub">A cancelled class. A new room. A quiz due tomorrow. Your phone tells you before you’ve walked across campus.</p>
         <ul class="facts"><li>Pick what you’re told about</li><li>Census and drop dates too</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/today.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Unitable’s Today screen"></figure><div class="cards" aria-hidden="true"><div class="card"><img src="/assets/app-icon.webp" width="42" height="42" alt="" loading="lazy"><div><b>STAT1003 Lecture room changed</b><span>Wed 17 Mar, 2:00 pm · now in Copland Lecture Theatre</span></div></div><div class="card"><img src="/assets/app-icon.webp" width="42" height="42" alt="" loading="lazy"><div><b>Quiz 2</b><span>Due Wed 17 Mar, 11:59 pm · STAT1003</span></div></div><div class="card"><img src="/assets/app-icon.webp" width="42" height="42" alt="" loading="lazy"><div><b>MATH1013 Lecture cancelled</b><span>Thu 18 Mar, 12:00 pm</span></div></div></div></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/alerts.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable’s notifications: a lecture room changed, a quiz due tonight and a lecture cancelled"></figure></div>
     </article>
     <article class="chapter left" id="classes" data-name="Classes" data-c="#6ad89a" style="--c:#6ad89a" aria-labelledby="classes-title">
       <div class="copy">
@@ -163,7 +165,7 @@
         <p class="sub">See every time your tutorials and labs run, with the seats left and which friends are in them. Auto-arrange finds a week without clashes.</p>
         <ul class="facts"><li class=ready>Ready for when allocation opens</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/classes.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Manage classes: each course with your classes and their times"></figure></div>
+      <div class="art"><figure class="shot"><img src="/assets/stills/classes.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Manage classes: each course with your classes and their times"></figure></div>
     </article>
     <article class="chapter" id="yours" data-name="Yours" data-c="#b794ff" data-stages="3" style="--c:#b794ff" aria-labelledby="yours-title">
       <div class="copy">
@@ -172,7 +174,7 @@
         <p class="sub">Rename your courses, mix your own colours, tint the whole app and put the tabs in your order. It follows you to every device.</p>
         <ul class="facts"><li>Dark or light</li><li>Roomy or compact</li></ul>
       </div>
-      <div class="art"><figure class="shot"><img src="/assets/shots/s/yours1.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Unitable with a navy surface and gradient"></figure></div>
+      <div class="art row"><figure class="shot"><img src="/assets/stills/yours1.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable with a navy surface and gradient"></figure><figure class="shot"><img src="/assets/stills/yours2.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable in green, with roomier classes and renamed courses"></figure><figure class="shot"><img src="/assets/stills/yours3.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable in plum, with the tabs in a different order"></figure></div>
     </article>
 </div>
 
@@ -196,7 +198,7 @@
         <p class="note" data-rise="3">Unitable is independent, and isn’t affiliated with ANU.</p>
       </div>
     </div>
-    <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>ANU</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="tiles" src="/assets/stills/field.webp" width="1320" height="1920" alt="" loading="lazy" decoding="async">
   </div>
 </section>
 
