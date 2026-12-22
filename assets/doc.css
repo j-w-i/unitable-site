@@ -1,0 +1,27 @@
+/* The privacy, bot and 404 pages. Same colours and header as the home page; dark unless the reader picks light. */
+:root { --ground: #121315; --track: #060708; --raised: #1d1e22; --ink: #f2f3f5; --ink2: #b0b4bb; --ink3: #9296a0; --line: #ffffff17; --lip: inset 0 1px 0 #ffffff1c; --soft: #ffffff12; color-scheme: dark; }
+[data-theme=light] { --ground: #f2f3f5; --track: #dfe2e7; --raised: #fff; --ink: #0d0e10; --ink2: #50545b; --ink3: #63676e; --line: #0d0e101f; --lip: 0 1px 0 #0d0e1017; --soft: #0d0e100f; color-scheme: light; }
+@view-transition { navigation: auto; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap, .doc { width: 100%; margin-inline: auto; padding-inline: max(20px, 5vw, env(safe-area-inset-left), env(safe-area-inset-right)); }
+.wrap { max-width: calc(1160px + 2 * max(20px, 5vw)); } .doc { max-width: calc(720px + 2 * max(20px, 5vw)); padding-block: clamp(32px, 6vw, 80px) 90px; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 9; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; } .skip:focus { top: 16px; }
+.nav { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); background: var(--ground); } .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 650; font-size: 1.12rem; text-decoration: none; } .brand svg { width: 30px; height: 30px; }
+.look { min-height: 44px; padding: 0 16px; border: 0; border-radius: 13px; background: var(--soft); box-shadow: var(--lip); color: var(--ink2); font: inherit; font-size: .97rem; font-weight: 600; cursor: pointer; } html:not(.js) .look { display: none; }
+.look::before { content: "Light"; } [data-theme=light] .look::before { content: "Dark"; }
+h1 { margin: 0 0 14px; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.04; text-wrap: balance; } h2 { margin: 52px 0 10px; font-size: 1.6rem; line-height: 1.2; } p { margin: 0 0 16px; text-wrap: pretty; }
+.meta, .fine { color: var(--ink3); } .meta { margin-bottom: 30px; } .fine { font-size: .94rem; }
+ul { margin: 0 0 16px; padding-left: 1.2em; } li { margin-bottom: 9px; } li::marker { color: var(--ink3); }
+.summary { display: grid; gap: 1px; padding: 0; list-style: none; overflow: hidden; border-radius: 20px; background: var(--line); box-shadow: var(--lip); } .summary li { margin: 0; padding: 16px 20px; background: var(--raised); }
+table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 1rem; } th { padding: 0 0 10px; text-align: left; color: var(--ink3); font-weight: 600; font-size: .94rem; } td { width: 50%; padding: 14px 24px 14px 0; border-top: 1px solid var(--line); vertical-align: top; } td + td { padding-right: 0; color: var(--ink2); }
+code { padding: .12em .4em; border-radius: 7px; background: var(--soft); font: .92em/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.rhythm { display: grid; gap: 14px; margin: 26px 0 12px; } .rhythm div { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: center; font-size: .97rem; color: var(--ink2); }
+.bar { position: relative; height: 34px; border-radius: 10px; background: var(--track); overflow: hidden; } .bar i { position: absolute; top: 7px; bottom: 7px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+footer { border-top: 1px solid var(--line); color: var(--ink3); font-size: .94rem; padding-bottom: env(safe-area-inset-bottom); } footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; padding-block: 24px; } footer span { flex: 1 1 300px; } footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink2); text-decoration: none; } footer a:hover { color: var(--ink); }
+@media (max-width: 560px) { th { display: none; } tr { display: block; padding: 14px 0; border-top: 1px solid var(--line); } tr:first-child { display: none; } td { display: block; width: auto; padding: 0; border: 0; } td + td { margin-top: 4px; } .rhythm div { grid-template-columns: 1fr; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

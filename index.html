@@ -12,260 +12,277 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://unitable.net/">
-<meta property="og:image:alt" content="A 3D timetable of coloured class blocks landing on a phone, with the words Your uni day, answered">
+<meta property="og:image:alt" content="A day of classes laid out along a timeline, with the words Your uni day, answered">
 <meta property="og:site_name" content="Unitable">
 <meta property="og:locale" content="en_AU">
 <link rel="canonical" href="https://unitable.net/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="theme-color" content="#121315">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>
-  // The 3D page for computers that can carry it; a still one, with pictures of the
-  // same thing, for phones and tablets and everyone else (no JavaScript, reduced
-  // motion, data saver, old or weak hardware). Decided
-  // before the first paint, so nothing jumps. ?3d=0 and ?3d=1 choose by hand.
-  (function () {
-    var d = document.documentElement, n = navigator, c = n.connection || {}, q = /[?&]3d=([01])\b/.exec(location.search);
-    d.classList.add('js');
-    var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window && 'noModule' in HTMLScriptElement.prototype
-      && !c.saveData && !/(^|-)2g$|^3g$/.test(c.effectiveType || '') && !(n.deviceMemory < 3) && !(n.hardwareConcurrency < 4)
-      && !matchMedia('(hover: none) and (pointer: coarse), (max-width: 760px)').matches && Math.min(screen.width, screen.height) >= 700;
-    if (q) ok = q[1] === '1';
-    if (ok) d.classList.add('is3d');
-  })();
-</script>
-<link rel="preload" as="image" href="/assets/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/stills/hero.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/home.css?v=b89b799a">
-<script src="/assets/home.js?v=9cb5f278" type="module"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://unitable.net/#site", "url": "https://unitable.net/", "name": "Unitable", "inLanguage": "en-AU"}, {"@type": "MobileApplication", "name": "Unitable", "url": "https://unitable.net/", "description": "A timetable app for university students: classes, deadlines, free rooms and when your friends are free. Launching at ANU, built for every university.", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, macOS", "installUrl": "https://testflight.apple.com/join/YDuWd1f5", "image": "https://unitable.net/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which universities does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "ANU first. Unitable is built so other universities can be added, so tell us where you study if you’d like yours next."}}, {"@type": "Question", "name": "Is it made by ANU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Unitable is an independent app made by an ANU student. It isn’t affiliated with or endorsed by the Australian National University."}}, {"@type": "Question", "name": "How does it get my timetable?", "acceptedAnswer": {"@type": "Answer", "text": "MyTimetable and Canvas both give every student a private calendar link. You sign in once inside Unitable, it finds those links, and it checks them for changes from then on."}}, {"@type": "Question", "name": "How do I join the beta?", "acceptedAnswer": {"@type": "Answer", "text": "Unitable is on TestFlight, Apple’s app for trying apps before they’re on the App Store. Tap “Get the beta” on your iPhone or Mac. If you don’t have TestFlight yet, the App Store will offer it first; then install Unitable from it."}}, {"@type": "Question", "name": "Is there an Android version?", "acceptedAnswer": {"@type": "Answer", "text": "It’s coming. iPhone and Mac are first."}}, {"@type": "Question", "name": "Can my friends see my timetable?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you let them. When you add a friend you choose what they see: nothing, just when you’re busy, or your whole timetable, and you can change it any time. Joining a group shares when you’re free and busy with the people in it."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Unitable is free. The one paid extra is an optional calendar link, $2.99 a year, if you also want your classes in another calendar app."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>:root{--ground: #121315;--track: #060708;--raised: #1d1e22;--sheet: #26272b;--spent: #222327;--ink: #f2f3f5;--ink2: #b0b4bb;--ink3: #9296a0;--line: #ffffff17;--lip: inset 0 1px 0 #ffffff1c;--urgent: #ff6259;--btn: #f2f3f5;--on-btn: #0d0e10;--gut: max(20px, 5vw, env(safe-area-inset-left), env(safe-area-inset-right));--hatch: repeating-linear-gradient(-45deg, #ffffff1f 0 1px, #0000 1px 9px);--settle: cubic-bezier(.2, 1, .3, 1);--plop: linear(0, .28 9%, .72 20%, .96 30%, 1.035 40%, 1.04 47%, 1.012 62%, .998 78%, 1);color-scheme:dark}[data-look=navy]{--ground: #0f1420;--raised: #1a2133;--sheet: #232c42;--track: #050609;--btn: #6e9dff}[data-look=fern]{--ground: #101a15;--raised: #1a2a22;--sheet: #22362c;--track: #060807;--btn: #5fd38e}[data-look=plum]{--ground: #1a121d;--raised: #2a1d2f;--sheet: #37263d;--track: #080608;--btn: #ff7eb6}.blue{--f: #1e2b45;--i: #86aeff;--s: #224fa9}.teal{--f: #163238;--i: #63d5e5;--s: #15707e}.pink{--f: #3a1f2e;--i: #ff8abb;--s: #a83569}.green{--f: #1a3324;--i: #6ad89a;--s: #217142}.amber{--f: #37291b;--i: #ffb866;--s: #915718}@view-transition{navigation:auto}*{box-sizing:border-box;min-width:0}html{background:var(--ground);scroll-padding-top:76px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .4s}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img,svg{display:block;max-width:100%}a{color:inherit;text-underline-offset:.18em}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}h1,h2{font-weight:700;line-height:1.04;text-wrap:balance}h1{font-size:clamp(3.1rem,7.6vw,7rem);line-height:.98}h2{font-size:clamp(2.3rem,4.9vw,4.4rem)}h3{font-size:1.25rem;font-weight:650;line-height:1.25}section{padding-block:clamp(52px,7.4vw,108px)}.dim{color:var(--ink3)}.wrap{width:100%;max-width:calc(1160px + 2 * var(--gut));margin-inline:auto;padding-inline:var(--gut)}.sub,.lead{color:var(--ink2);font-size:clamp(1.1rem,1.45vw,1.3rem);line-height:1.45;text-wrap:pretty}.note{color:var(--ink3);font-size:.94rem;line-height:1.4}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html:not(.js) .js-only{display:none}:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:10px}.skip{position:fixed;left:16px;top:-80px;z-index:50;padding:12px 18px;border-radius:12px;background:var(--ink);color:#0d0e10;font-weight:600;text-decoration:none}.skip:focus{top:16px}.btn,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:16px;font-weight:600;font-size:1.06rem;text-decoration:none;white-space:nowrap;transition:scale .28s var(--settle),background-color .3s}.btn{background:var(--btn);color:var(--on-btn)}.ghost{background:#ffffff17;box-shadow:var(--lip)}.btn:active,.ghost:active{scale:.97}.btn.small{min-height:44px;padding:0 18px;font-size:.97rem;border-radius:13px}@media(hover:hover){.btn:hover{background:color-mix(in srgb,var(--btn),#fff 40%)}.ghost:hover{background:#ffffff24}}.nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:var(--ground);transition:background-color .4s}.nav .wrap{display:flex;align-items:center;min-height:68px}.brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;font-weight:650;font-size:1.12rem;text-decoration:none}.brand svg{width:30px;height:30px}.nav nav{display:flex;margin-right:14px}.nav nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;color:var(--ink2);font-size:.97rem;font-weight:500;text-decoration:none}@media(hover:hover){.nav nav a:hover{color:var(--ink)}}@media(max-width:800px){.nav nav{display:none}}.hero{padding-block:clamp(20px,4.5svh,56px) clamp(40px,6vw,80px);overflow-x:clip}.hero-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px);align-items:end}.lead{max-width:25em}.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}.day{margin-top:clamp(30px,6svh,72px);--hour: clamp(172px, 18vw, 290px);--at: max(33vw, calc(50vw - 330px) );--tall: clamp(160px, 27svh, 280px)}.ask-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}.answer{flex:1 1 420px}.answer-line{font-size:clamp(1.45rem,6.7vw,1.9rem);font-weight:700;line-height:1.12;color:var(--ink2)}.answer-line b:last-child{font-variant-numeric:tabular-nums}@media(min-width:901px){.answer-line{font-size:clamp(1.9rem,3.3vw,2.9rem)}}.answer-line b{color:var(--ink)}.answer-line .blue,.answer-line .teal,.answer-line .pink{color:var(--i)}.answer-line .red{color:var(--urgent)}.answer-sub{margin-top:5px;color:var(--ink2);font-size:clamp(1rem,1.25vw,1.13rem);line-height:1.4}.asks{display:flex;flex-wrap:wrap;gap:8px}.asks button{min-height:44px;padding:0 16px;border-radius:13px;background:#ffffff12;box-shadow:var(--lip);color:var(--ink2);font-size:.97rem;font-weight:600;transition:background-color .2s,color .2s,scale .28s var(--settle)}.asks button:active{scale:.97}.asks [aria-pressed=true]{background:var(--ink);color:#0d0e10}html:not(.js) .asks,html:not(.js) .hint{display:none}html:not(.js) .tape{margin-left:calc(var(--hour) * -2.667)}html:not(.js) .slab.blue{background:var(--s)}html:not(.js) .slab.blue b{color:#fff}.dial{position:relative;margin-top:58px}.ribbon{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-4px}.ribbon::-webkit-scrollbar{display:none}.ribbon.held{cursor:grabbing}.tape{position:relative;width:calc(100vw + var(--hour) * 12.983)}.lane{position:relative;height:calc(var(--tall) + 16px);background:var(--track);transition:background-color .4s}.lane>li{position:absolute;top:8px;height:var(--tall);left:calc(var(--at) + var(--hour) * var(--x))}.slab{width:calc(var(--hour) * var(--d) - 6px);margin-left:3px;overflow:clip;border-radius:18px;background:var(--f)}.slab>div{position:relative;height:100%;padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column}.slab b{font-size:clamp(1.3rem,2vw,2rem);line-height:1.15;color:var(--i)}.slab span{color:var(--ink);font-size:clamp(1rem,1.2vw,1.13rem);font-weight:500}.slab small{margin-top:auto;color:var(--ink2);font-size:.94rem;line-height:1.3}.slab:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px #ffffff24;pointer-events:none}.gone{position:absolute;top:0;bottom:0;right:0;width:200%;display:flex;justify-content:flex-end}.gone:before{content:"";position:sticky;flex:none;width:50%;right:calc(100% - var(--at));background:var(--spent)}.slab b,.slab span,.slab small{transition:color .25s}.slab.live{background:var(--s)}.slab.live b,.slab.live span{color:#fff}.slab.live small{color:#ffffffd9}.slab.past b,.slab.past span,.slab.past small{color:var(--ink3)}.free{--i: var(--ink);background:var(--hatch);box-shadow:inset 0 0 0 1px #ffffff1f}.free:after{display:none}.free .gone:before{background:#060708b8}.free.live{background:var(--hatch)}.free.live b{color:var(--ink)}.free>div span{color:var(--ink2)!important}.mates{position:absolute;left:calc(33.3% + 14px);bottom:clamp(14px,1.6vw,24px);display:flex;align-items:center}.mates i,.who i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-size:.75rem;font-style:normal;font-weight:600;line-height:1}.mates i+i{margin-left:-7px}.mates i{box-shadow:0 0 0 2.5px var(--track)}.mates span{margin-left:10px;font-size:.97rem;white-space:nowrap}.done{display:flex;align-items:center;padding-left:20px;color:var(--ink3);font-size:1.05rem;white-space:nowrap}.fold i{position:absolute;top:-8px;bottom:-8px;width:16px;transform:skew(-12deg);background:var(--ground);transition:background-color .4s}.stake:before{content:"";position:absolute;left:-10px;top:calc(50% - 10px);width:20px;height:20px;border-radius:5px;background:var(--urgent);transform:rotate(45deg)}.stake:after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:linear-gradient(var(--urgent) 0 calc(50% - 20px),#0000 0 calc(50% + 20px),var(--urgent) 0)}.stake span{position:absolute;right:28px;top:50%;translate:0 -50%;text-align:right;white-space:nowrap;line-height:1.35;color:#ff8abb}.stake b{color:var(--ink)}.stake em{font-style:normal;color:var(--urgent);font-weight:600}.hours{position:relative;height:44px;color:var(--ink3);font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums}.hours li{position:absolute;top:12px;left:calc(var(--at) + var(--hour) * var(--x));translate:-50%}.now{position:absolute;z-index:2;top:-12px;left:var(--at);height:calc(var(--tall) + 36px);width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);pointer-events:none}.now span{position:absolute;bottom:calc(100% - 4px);left:50%;translate:-50%;min-width:68px;padding:5px 11px;border-radius:10px;background:var(--ink);color:#0d0e10;font-size:1rem;font-weight:650;line-height:1.3;text-align:center;font-variant-numeric:tabular-nums}.hint{color:var(--ink3);font-size:.94rem;margin-top:4px}.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:center}.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.flip .copy{order:2}.copy .sub{margin-top:20px}.copy h3{margin-top:34px;scroll-margin-top:90px}.copy h3+p{margin-top:6px;color:var(--ink2)}.copy .ghost{margin-top:20px}.copy .note{margin-top:12px}.grid-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;font-size:1.05rem}.grid-head b{font-size:1.6rem}#clashes{color:var(--urgent);font-weight:600}.sorted #clashes{color:#6ad89a}.grid{--row: clamp(46px, 5.3vw, 68px);--rail: 48px;position:relative;padding:58px 0 0 var(--rail);font-variant-numeric:tabular-nums}.days{position:absolute;inset:0 0 auto var(--rail);display:grid;grid-template-columns:repeat(5,1fr);text-align:center;color:var(--ink2);font-size:.94rem;line-height:1.25}.days b{display:block;font-size:1.1rem;font-weight:600}.days .on{color:var(--ink)}.days .on:after{content:"";display:block;width:20px;height:2.5px;margin:3px auto 0;border-radius:2px;background:var(--ink)}.rows{position:absolute;left:0;top:58px;width:var(--rail)}.rows span{display:block;height:var(--row);padding-right:10px;text-align:right;color:var(--ink3);font-size:.82rem;line-height:1;white-space:nowrap;translate:0 -.2em}.cols{position:relative;height:calc(var(--row) * 8);contain:layout;--gap: 6px;background:linear-gradient(90deg,var(--ground) 0 var(--gap),#0000 0) calc(var(--gap) / -2) 0 / 20% 100%,linear-gradient(#ffffff0f 0 1px,#0000 0) 0 0 / 100% var(--row),var(--track);border-radius:14px;transition:background-color .4s}.cls{position:absolute;overflow:clip;width:calc((20% - 12px) * var(--w, 1));height:calc(var(--row) * var(--l) - 6px);left:calc(20% * var(--c) + 6px + (20% - 12px) * var(--o, 0));top:calc(var(--row) * var(--s) + 3px);padding:6px 8px;border-radius:10px;background:var(--f);box-shadow:var(--lip);color:var(--i);font-size:clamp(.78rem,1.15vw,1rem);line-height:1.15;transition:left .62s var(--settle),top .62s var(--settle),width .4s var(--settle),scale .5s var(--plop)}.cls span{display:block;margin-top:3px;color:var(--ink2);font-size:.86em}.mover{z-index:1}.clash .mover{--w: .86;--o: .14;box-shadow:inset 0 0 0 2px var(--urgent),0 0 0 3px var(--track)}.clash [data-hit]{box-shadow:inset 0 0 0 2px var(--urgent)}.cls.up{scale:1.07;z-index:2}.wait .cls{opacity:0}.land .cls{animation:land .62s var(--plop) backwards;animation-delay:calc(var(--n) * 38ms)}@keyframes land{0%{translate:0 -34px;scale:1.1;opacity:0}30%{opacity:1}}.phone{position:relative;width:100%;aspect-ratio:418 / 890;padding:2%;border-radius:16.4%/7.7%;background:#050506;box-shadow:0 0 0 1.5px #55585f,inset 0 0 0 1px #000}.phone img{width:100%;height:100%;object-fit:cover;border-radius:14.6%/6.8%}.phone:after{content:"";position:absolute;left:50%;top:3.1%;width:30%;height:4%;translate:-50%;border-radius:99px;background:#000}.more h2{margin-bottom:clamp(32px,5vw,64px)}.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);max-width:calc(1160px + 2 * var(--gut));margin-inline:auto;padding-inline:var(--gut)}.shelf h3{margin-top:24px}.shelf li>p{margin-top:6px;color:var(--ink2)}.alerts>picture img{filter:brightness(.42)}.alerts ul{position:absolute;inset:11% 5.5% auto;display:grid;gap:7px}.alerts li{display:flex;gap:9px;align-items:center;padding:10px;border-radius:16px;background:#2b2d32;box-shadow:var(--lip);font-size:.74rem;line-height:1.3;color:var(--ink2)}.alerts li svg{flex:none;width:28px;height:28px}.alerts li b{display:block;color:var(--ink)}.board{position:relative;padding:clamp(20px,2.6vw,34px);border-radius:26px;background:var(--raised);box-shadow:var(--lip);transition:background-color .4s;--who: 104px;--poke: 78px}.board-line{font-size:clamp(1.45rem,2.5vw,2.1rem);font-weight:700;line-height:1.15;color:var(--ink2)}.board-line b{color:var(--ink)}.board-sub{margin:4px 0 20px;color:var(--ink2);font-size:.97rem}.lanes{position:relative}.lanes li{display:grid;grid-template-columns:var(--who) 1fr var(--poke);align-items:center;min-height:60px}.who{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:1rem;text-align:left}.who .you{color:#0d0e10}.who,.rail{transition:opacity .25s}.out .who,.out .rail{opacity:.32}.rail{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--p) 82%,#000)}.rail i{position:absolute;top:-3px;height:14px;border-radius:6px;background:#8d9199;box-shadow:0 0 0 3px var(--raised);transition:box-shadow .4s}.poke{justify-self:end;min-height:44px;padding:0 0 0 14px;color:var(--ink2);font-size:.94rem;font-weight:600;transition:color .2s}.poke:disabled{color:var(--ink3);cursor:default}@media(hover:hover){.poke:not(:disabled):hover{color:var(--ink)}}.spans,.line{position:absolute;inset:0 var(--poke) 0 var(--who);pointer-events:none}.spans i{position:absolute;top:0;bottom:0;border-radius:10px;background:var(--hatch),#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff24;transition:left .36s var(--settle),width .36s var(--settle),opacity .2s}.line:before{content:"";position:absolute;left:16.67%;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink)}.axis{display:flex;justify-content:space-between;margin:10px var(--poke) 0 var(--who);color:var(--ink3);font-size:.82rem;white-space:nowrap}.axis span{width:0;display:flex;justify-content:center}.toast{position:absolute;z-index:3;left:50%;top:14px;width:min(400px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:20px;background:#383a40;box-shadow:var(--lip),0 14px 34px #0009;font-size:.97rem;line-height:1.3;color:var(--ink2);translate:-50% -26px;opacity:0;visibility:hidden;transition:translate .4s var(--settle),opacity .2s,visibility 0s .4s}.toast.show{translate:-50% 0;opacity:1;visibility:visible;transition-delay:0s}.toast svg{flex:none;width:38px;height:38px}.toast b{display:block;color:var(--ink)}.buzz .who i{animation:buzz .42s linear}@keyframes buzz{15%,45%,75%{translate:-2.5px;rotate:-5deg}30%,60%,90%{translate:2.5px;rotate:5deg}}.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:30px}.swatches[hidden]{display:none}.swatches button{padding:6px 6px 9px;border-radius:17px;background:#ffffff12;box-shadow:var(--lip);font-weight:600;font-size:.97rem;color:var(--ink2);transition:background-color .2s,color .2s,scale .28s var(--settle)}.swatches button:active{scale:.97}.swatches i{display:block;height:52px;margin-bottom:7px;border-radius:11px;background:var(--s)}.swatches [aria-pressed=true]{background:var(--ink);color:#0d0e10}.fan{position:relative;display:grid;justify-content:center;padding-inline:12%}.fan .phone{grid-area:1 / 1;width:min(330px,74vw);justify-self:center;transition:translate .6s var(--settle),scale .6s var(--settle),filter .4s;translate:calc(var(--k, 0) * 21%) 0;scale:calc(1 - .09 * var(--k, 0));z-index:calc(9 - var(--k, 0))}.fan .phone:before{content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;background:#000;opacity:calc(.24 * var(--k, 0));transition:opacity .4s;pointer-events:none}.fan .phone:nth-child(2){--k: 1}.fan .phone:nth-child(3){--k: 2}.fan .phone:nth-child(4){--k: 3}.fan{translate:-10% 0}.mac-head{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}.mac-head .sub{max-width:27em;justify-self:end}.window{width:100%;height:auto;border-radius:clamp(10px,1.4vw,18px);box-shadow:0 0 0 1px #ffffff24}.unis{padding-inline:max(12px,1.6vw)}.unis-slab{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:end;min-height:min(74svh,640px);padding:clamp(28px,5vw,72px) max(24px,calc((100vw - 1160px)/2 - max(12px,1.6vw)));border-radius:clamp(24px,3vw,40px);background:#224fa9;box-shadow:inset 0 2px #fff3}.unis h2{font-size:clamp(2.6rem,5.9vw,5.2rem);line-height:1;align-self:start}.unis p{font-size:1.15rem;line-height:1.45}.unis .btn{margin:22px 0 16px;background:#fff;color:#0d0e10}.unis .small-print{font-size:.94rem;color:#ffffffd9}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:clamp(28px,4vw,56px);padding:8px;border-radius:26px;background:var(--track);transition:background-color .4s}.steps li{padding:24px 24px clamp(28px,6vw,84px);border-radius:18px;background:var(--f);box-shadow:var(--lip)}.steps h3{color:var(--i);font-size:1.4rem}.steps p{margin-top:8px;color:var(--ink2)}.private .sub{margin-top:18px}.vows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,56px)}.vows div{padding:24px 0 34px;border-top:1px solid var(--line)}.vows dt{font-size:1.25rem;font-weight:650;line-height:1.25}.vows dd{margin-top:8px;color:var(--ink2)}.split-faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(36px,6vw,96px)}.faq details{border-top:1px solid var(--line);interpolate-size:allow-keywords}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:12px 0;font-size:1.19rem;font-weight:600;line-height:1.3;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--ink2) 0 0) 50% / 16px 2px no-repeat,linear-gradient(var(--ink2) 0 0) 50% / 2px 16px no-repeat;transition:rotate .4s var(--settle)}.faq [open] summary:after{rotate:135deg}.faq details p{padding:0 40px 26px 0;color:var(--ink2)}.faq details::details-content{height:0;overflow:clip;transition:height .32s var(--settle),content-visibility .32s allow-discrete}.faq details[open]::details-content{height:auto}.closing .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:48px}.closing h2{font-size:clamp(3.1rem,8vw,7.4rem);line-height:.98}.closing .sub{max-width:26em;margin:24px 0 28px}.qr{width:208px;color:var(--ink2);font-size:.94rem;line-height:1.35}.qr svg{width:100%;margin-bottom:14px;padding:16px;border-radius:20px;background:var(--ink);fill:#0d0e10}footer{padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line);color:var(--ink3);font-size:.94rem}footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;padding-block:24px}footer span{flex:1 1 300px}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none}@media(hover:hover){footer a:hover{color:var(--ink)}}@media(max-width:900px){.hero-top,.split,.flip,.mac-head,.unis-slab,.split-faq{grid-template-columns:minmax(0,1fr)}.flip .copy{order:0}.mac-head .sub{justify-self:start}.day{--at: 36vw}.ask-row{flex-direction:column;align-items:stretch}.answer{flex:none}.answer-sub{min-height:2.8em}.asks{margin-top:-6px;flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut) * -1);padding:2px var(--gut);scrollbar-width:none}.asks::-webkit-scrollbar{display:none}.asks button{flex:none}.shelf{grid-template-columns:repeat(4,min(70vw,300px));max-width:none;overflow-x:auto;padding-block:4px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}.shelf>li{scroll-snap-align:start}.steps,.vows{grid-template-columns:minmax(0,1fr)}.steps li{padding-bottom:28px}.unis-slab{align-content:space-between;min-height:0;gap:56px}}@media(min-width:560px)and (max-width:900px){.vows{grid-template-columns:1fr 1fr}}@media(max-width:520px){.hero-top .cta .note{display:none}.hero-top .btn,.closing .btn{width:100%}.hero .cta{margin-top:18px}.hero-top{gap:14px}.day{--hour: 172px;--tall: 146px}.grid{--rail: 40px;--row: 50px}.cols{--gap: 4px}.cls{padding:5px;border-radius:8px;font-size:.74rem}.rows span{padding-right:7px;font-size:.76rem}.board-line{font-size:1.28rem}.board{--who: 40px;--poke: 62px;margin-inline:-8px}.who{font-size:0;gap:0}.fan{translate:-7% 0}.fan .phone{width:62vw}.qr{display:none}}@media(max-height:760px)and (min-width:901px){h1{font-size:clamp(3rem,6vw,5.4rem)}.dial{margin-top:54px}.day{margin-top:24px}}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,:before,:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://unitable.net/#site","url":"https://unitable.net/","name":"Unitable","inLanguage":"en-AU"},{"@type":"MobileApplication","name":"Unitable","url":"https://unitable.net/","description":"A timetable app for university students: classes, deadlines, free rooms and when your friends are free. Launching at ANU, built for every university.","applicationCategory":"EducationalApplication","operatingSystem":"iOS, macOS","installUrl":"https://testflight.apple.com/join/YDuWd1f5","image":"https://unitable.net/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which universities does it work with?","acceptedAnswer":{"@type":"Answer","text":"ANU first. Unitable is built so other universities can be added, so tell us where you study if you’d like yours next."}},{"@type":"Question","name":"Is it made by ANU?","acceptedAnswer":{"@type":"Answer","text":"No. Unitable is an independent app made by an ANU student. It isn’t affiliated with or endorsed by the Australian National University."}},{"@type":"Question","name":"How does it get my timetable?","acceptedAnswer":{"@type":"Answer","text":"MyTimetable and Canvas both give every student a private calendar link. You sign in once inside Unitable, it finds those links, and it checks them for changes from then on."}},{"@type":"Question","name":"How do I join the beta?","acceptedAnswer":{"@type":"Answer","text":"Unitable is on TestFlight, Apple’s app for trying apps before they’re on the App Store. Tap “Get the beta” on your iPhone or Mac. If you don’t have TestFlight yet, the App Store will offer it first; then install Unitable from it."}},{"@type":"Question","name":"Is there an Android version?","acceptedAnswer":{"@type":"Answer","text":"It’s coming. iPhone and Mac are first."}},{"@type":"Question","name":"Can my friends see my timetable?","acceptedAnswer":{"@type":"Answer","text":"Only if you let them. When you add a friend you choose what they see: nothing, just when you’re busy, or your whole timetable, and you can change it any time. Joining a group shares when you’re free and busy with the people in it."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Unitable is free. The one paid extra is an optional calendar link, $2.99 a year, if you also want your classes in another calendar app."}}]}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/privacy/","/bot/"]},"eagerness":"moderate"}]}</script>
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="app-icon" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#060708"/><rect x="5" y="4.5" width="20" height="7" rx="2.5" fill="#2a2b30"/><rect x="5" y="13.5" width="20" height="5" rx="2.5" fill="#2f6feb"/><rect x="5" y="20.5" width="20" height="5" rx="2.5" fill="#d6455d"/><rect x="2.5" y="12.4" width="25" height="1.8" rx=".9" fill="#f2f3f5"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-
 <header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Unitable home">
-      <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a0b0c"/><rect x="5" y="4.5" width="20" height="7" rx="2.5" fill="#222327"/><rect x="5" y="13.5" width="20" height="5" rx="2.5" fill="#2f6feb"/><rect x="5" y="20.5" width="20" height="5" rx="2.5" fill="#d6455d"/><rect x="2.5" y="12.4" width="25" height="1.8" rx=".9" fill="#f2f3f5"/></svg>
-      Unitable
-    </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#week">Features</a>
-      <a href="#unis">Universities</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn small" href="https://testflight.apple.com/join/YDuWd1f5">Get the beta</a>
-  </div>
-</header>
-
-<main id="main">
-
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-pin">
-    <picture class="poster" aria-hidden="true">
-      <source media="(min-aspect-ratio: 1/1)" srcset="/assets/hero-wide.webp" width="1920" height="1200">
-      <img src="/assets/stills/hero.webp" alt="" width="1640" height="2104" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Public beta · iPhone and Mac</p>
-      <h1 id="hero-title"><span class="dim">Your uni day,</span><br>answered.</h1>
-      <p class="lead">Your timetable, deadlines, free rooms and friends in one app that keeps itself up to date.</p>
-      <div class="cta">
-        <a class="btn" href="https://testflight.apple.com/join/YDuWd1f5">Get the beta on TestFlight</a>
-        <a class="ghost" href="#week">Take the tour</a>
-      </div>
-      <p class="note">Free for ANU students. No ads.</p>
-    </div>
-    <div class="cue" aria-hidden="true"><span></span></div>
-  </div>
-</section>
-
-<div class="tour" id="features">
-  <nav class="rail" aria-label="Features"></nav>
-    <article class="chapter" id="week" data-name="Week" data-c="#f2f3f5" style="--c:#f2f3f5" aria-labelledby="week-title">
-      <div class="copy">
-        <p class="kicker">Week</p>
-        <h2 id="week-title">Your week puts itself together.</h2>
-        <p class="sub">Connect MyTimetable and Canvas once. Every class lands where it belongs, as long as it really is, and moves when your uni moves it.</p>
-        <ul class="facts"><li>Long days and gaps at a glance</li><li>Weeks, breaks and exams built in</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/week.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable’s week view: classes as coloured blocks from Monday to Friday"></figure></div>
-    </article>
-    <article class="chapter" id="today" data-name="Today" data-c="#6e9dff" style="--c:#6e9dff" aria-labelledby="today-title">
-      <div class="copy">
-        <p class="kicker">Today</p>
-        <h2 id="today-title">Know where to be.</h2>
-        <p class="sub">The answer’s at the top: what’s on, how long is left and where to go next. The white line is now, and it moves through your day with you.</p>
-        <ul class="facts"><li>Every room a tap from directions</li><li>Free time shows who’s free with you</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/today.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable’s Today screen: COMP1100 ends in 19 minutes, with the day’s classes and free time below"></figure></div>
-    </article>
-    <article class="chapter left" id="due" data-name="Due" data-c="#ff6259" data-stages="2" style="--c:#ff6259" aria-labelledby="due-title">
-      <div class="copy">
-        <p class="kicker">Due dates and assessments</p>
-        <h2 id="due-title">Nothing sneaks up on you.</h2>
-        <p class="sub">Every assignment, quiz and lab from Canvas, soonest first. And when a test lands on a lecture, the test takes its place on your timetable.</p>
-        <ul class="facts"><li>Filter by course</li><li>Tick things off as you go</li></ul>
-      </div>
-      <div class="art row"><figure class="shot"><img src="/assets/stills/due.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="The Due screen: what’s due next, then everything in the next seven days"></figure><figure class="shot"><img src="/assets/stills/assess.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Thursday’s timetable, where a maths assessment takes the place of the lecture at the same time"></figure></div>
-    </article>
-    <article class="chapter" id="rooms" data-name="Rooms" data-c="#dcbc8e" style="--c:#dcbc8e" aria-labelledby="rooms-title">
-      <div class="copy">
-        <p class="kicker">Rooms</p>
-        <h2 id="rooms-title">Find an empty room.</h2>
-        <p class="sub">See which rooms are free now or later today, how many people they seat and how long you’ve got before someone walks in.</p>
-        <ul class="facts"><li>Search any building</li><li>Book a library study room</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/rooms.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="The Rooms screen: buildings with free rooms right now"></figure></div>
-    </article>
-    <article class="chapter left" id="friends" data-name="Friends" data-c="#63d5e5" style="--c:#63d5e5" aria-labelledby="friends-title">
-      <div class="copy">
-        <p class="kicker">Friends</p>
-        <h2 id="friends-title">See who’s free.</h2>
-        <p class="sub">Add your friends and you’ll know who’s free right now, and when you all are. No more timetable screenshots in the group chat.</p>
-        <ul class="facts"><li>Add with a code or uni email</li><li>You choose what each friend sees</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/friends.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="The Friends screen: who’s free now, and everyone’s day side by side"></figure></div>
-    </article>
-    <article class="chapter" id="nudge" data-name="Nudge" data-c="#63d5e5" style="--c:#63d5e5" aria-labelledby="nudge-title">
-      <div class="copy">
-        <p class="kicker">Nudges</p>
-        <h2 id="nudge-title">Then give them a nudge.</h2>
-        <p class="sub">One tap and their phone buzzes. They tap it and see when you’re both free.</p>
-        <ul class="facts"><li>Can’t be spammed</li><li>Turn them off any time</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/nudge.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="A friend’s page in Unitable, with the Nudge button, and a notification: Priya Nair nudged you"></figure></div>
-    </article>
-    <article class="chapter left" id="groups" data-name="Groups" data-c="#be9cff" style="--c:#be9cff" aria-labelledby="groups-title">
-      <div class="copy">
-        <p class="kicker">Groups</p>
-        <h2 id="groups-title">Get everyone in one place.</h2>
-        <p class="sub">Make a group for your study crew, club or flatmates. Unitable finds the hours you’re all free, and whatever you plan lands on everyone’s timetable.</p>
-        <ul class="facts"><li>Join with a code</li><li>Everyone says if they’re going</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/group.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="A group’s page: upcoming events and the hours everyone’s free"></figure></div>
-    </article>
-    <article class="chapter" id="alerts" data-name="Alerts" data-c="#ffb866" style="--c:#ffb866" aria-labelledby="alerts-title">
-      <div class="copy">
-        <p class="kicker">Notifications</p>
-        <h2 id="alerts-title">Hear about it first.</h2>
-        <p class="sub">A cancelled class. A new room. A quiz due tomorrow. Your phone tells you before you’ve walked across campus.</p>
-        <ul class="facts"><li>Pick what you’re told about</li><li>Census and drop dates too</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/alerts.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable’s notifications: a lecture room changed, a quiz due tonight and a lecture cancelled"></figure></div>
-    </article>
-    <article class="chapter left" id="classes" data-name="Classes" data-c="#6ad89a" style="--c:#6ad89a" aria-labelledby="classes-title">
-      <div class="copy">
-        <p class="kicker">Manage classes</p>
-        <h2 id="classes-title">Sort out your classes.</h2>
-        <p class="sub">See every time your tutorials and labs run, with the seats left and which friends are in them. Auto-arrange finds a week without clashes.</p>
-        <ul class="facts"><li class=ready>Ready for when allocation opens</li></ul>
-      </div>
-      <div class="art"><figure class="shot"><img src="/assets/stills/classes.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Manage classes: each course with your classes and their times"></figure></div>
-    </article>
-    <article class="chapter" id="yours" data-name="Yours" data-c="#b794ff" data-stages="3" style="--c:#b794ff" aria-labelledby="yours-title">
-      <div class="copy">
-        <p class="kicker">Customise</p>
-        <h2 id="yours-title">Make it yours.</h2>
-        <p class="sub">Rename your courses, mix your own colours, tint the whole app and put the tabs in your order. It follows you to every device.</p>
-        <ul class="facts"><li>Dark or light</li><li>Roomy or compact</li></ul>
-      </div>
-      <div class="art row"><figure class="shot"><img src="/assets/stills/yours1.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable with a navy surface and gradient"></figure><figure class="shot"><img src="/assets/stills/yours2.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable in green, with roomier classes and renamed courses"></figure><figure class="shot"><img src="/assets/stills/yours3.webp" width="1320" height="2550" loading="lazy" decoding="async" alt="Unitable in plum, with the tabs in a different order"></figure></div>
-    </article>
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Unitable, top of the page"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#060708"/><rect x="5" y="4.5" width="20" height="7" rx="2.5" fill="#2a2b30"/><rect x="5" y="13.5" width="20" height="5" rx="2.5" fill="#2f6feb"/><rect x="5" y="20.5" width="20" height="5" rx="2.5" fill="#d6455d"/><rect x="2.5" y="12.4" width="25" height="1.8" rx=".9" fill="#f2f3f5"/></svg>Unitable</a>
+<nav aria-label="Sections">
+<a href="#week">Classes</a>
+<a href="#friends">Friends</a>
+<a href="#unis">Universities</a>
+<a href="#privacy">Privacy</a>
+<a href="#faq">Questions</a>
+</nav>
+<a class="btn small" href="https://testflight.apple.com/join/YDuWd1f5">Get the beta</a>
 </div>
-
-<section class="mac over" id="mac" aria-labelledby="mac-title">
-  <div class="wrap center">
-    <h2 id="mac-title" class="huge" data-lines><span class="ln"><span>On your Mac, too.</span></span></h2>
-    <p class="sub" data-rise="1">Built for the bigger screen: your day beside your week, with keyboard shortcuts to get around. The same TestFlight link gets you both.</p>
-    <div class="mac-stage">
-      <div class="mac-win"><img src="/assets/shots/mac.webp" width="2400" height="1575" loading="lazy" decoding="async" alt="Unitable on a Mac: a sidebar, today’s classes, and the whole week beside them"></div>
-    </div>
-  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-top">
+<h1 id="hero-title"><span class="dim">Your uni day,</span><br>answered.</h1>
+<div class="hero-side">
+<p class="lead">Your timetable, deadlines, free rooms and friends in one app that keeps itself up to date.</p>
+<div class="cta">
+<a class="btn" href="https://testflight.apple.com/join/YDuWd1f5">Get the beta on TestFlight</a>
+<p class="note">Free for ANU students,<br>on iPhone and Mac</p>
+</div>
+</div>
+</div>
+<div class="day" id="today">
+<div class="wrap ask-row">
+<div class="answer">
+<p class="answer-line" id="answer"><b class="blue">COMP1100</b> ends in <b>20 min</b></p>
+<p class="answer-sub" id="answer-sub">Kambri Cultural Centre Cinema, then COMP1100 revision at 10 am</p>
+</div>
+<div class="asks" role="group" aria-label="Ask about the day">
+<button type="button" data-t="580" aria-pressed="true">Where should I be?</button>
+<button type="button" data-t="745" aria-pressed="false">Who’s free for lunch?</button>
+<button type="button" data-t="1320" aria-pressed="false">What’s due?</button>
+</div>
+</div>
+<div class="dial">
+<div class="ribbon" id="ribbon" tabindex="0" role="slider" aria-label="Time of day" aria-orientation="horizontal" aria-valuemin="420" aria-valuemax="1439" aria-valuenow="580" aria-valuetext="9:40 am. COMP1100 ends in 20 min">
+<div class="tape">
+<ol class="lane">
+<li class="slab blue" data-a="540" data-b="600" style="--x:2;--d:1"><i class="gone"></i><div><b>COMP1100</b><span>Lecture</span><small>Kambri Cultural Centre Cinema</small></div></li>
+<li class="slab teal" data-a="600" data-b="660" style="--x:3;--d:1"><i class="gone"></i><div><b>Revision</b><span>COMP1100</span><small>Study crew · Chifley Library</small></div></li>
+<li class="slab free" data-a="660" data-b="840" style="--x:4;--d:3"><i class="gone"></i><div><b>3 h free</b><span>11 am – 2 pm</span></div>
+<p class="mates"><i style="--p:#8f6a10">PN</i><i style="--p:#7f52cf">MC</i><i style="--p:#b34a8c">ST</i><i style="--p:#8d6038">BO</i><span>Everyone’s free from 12</span></p></li>
+<li class="slab pink" data-a="840" data-b="900" style="--x:7;--d:1"><i class="gone"></i><div><b>STAT1003</b><span>Lecture</span><small>Copland Lecture Theatre</small></div></li>
+<li class="done" style="--x:8">Done at 3 pm</li>
+<li class="fold" style="--x:11.5" aria-hidden="true"><i></i></li>
+<li class="stake" style="--x:12.983"><span><b>Quiz 2</b> STAT1003<br><em>11:59 pm</em></span></li>
+</ol>
+<ol class="hours" aria-hidden="true"><li style="--x:0">7 am</li><li style="--x:1">8</li><li style="--x:2">9</li><li style="--x:3">10</li><li style="--x:4">11</li><li style="--x:5">12 pm</li><li style="--x:6">1</li><li style="--x:7">2</li><li style="--x:8">3</li><li style="--x:9">4</li><li style="--x:10">5</li><li style="--x:11">6</li><li style="--x:12">11 pm</li></ol>
+</div>
+</div>
+<div class="now" aria-hidden="true"><span id="clock">9:40</span></div>
+</div>
+<p class="wrap hint">The white line is now. Drag the day past it.</p>
+</div>
 </section>
-
+<script>{const e=document.getElementById("ribbon"),t=document.querySelector(".slab").offsetWidth+6,o=matchMedia("(prefers-reduced-motion: reduce)").matches?580:520;e.scrollLeft=(o-420)/60*t}</script>
+<section class="week" id="week" aria-labelledby="week-title">
+<div class="wrap split">
+<div class="copy">
+<h2 id="week-title">Your week puts itself together.</h2>
+<p class="sub">Connect MyTimetable and Canvas once. Every class lands where it belongs, as long as it really is, and moves when your uni moves it.</p>
+<h3 id="classes">Clashes? Let it sort them out.</h3>
+<p>See every time your tutorials and labs run, with the seats left and which friends are in them. Auto-arrange finds a week that works.</p>
+<button class="ghost" type="button" id="arrange" hidden>Auto-arrange this week</button>
+<p class="note">Ready for when allocation opens.</p>
+</div>
+<div class="grid-card">
+<p class="grid-head"><b>Week 4</b><span id="clashes" role="status">2 clashes</span></p>
+<div class="grid" id="grid">
+<div class="days" aria-hidden="true"><span>Mon<b>15</b></span><span>Tue<b>16</b></span><span class="on">Wed<b>17</b></span><span>Thu<b>18</b></span><span>Fri<b>19</b></span></div>
+<div class="rows" aria-hidden="true"><span>9 am</span><span>10</span><span>11</span><span>12 pm</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+<ul class="cols">
+<li class="cls blue" style="--c:0;--s:1;--l:1"><b>COMP<br>1100</b></li>
+<li class="cls amber" style="--c:0;--s:3;--l:1"><b>MATH<br>1013</b></li>
+<li class="cls green" data-hit style="--c:1;--s:2;--l:2"><b>ECON<br>1101</b><span>Lecture</span></li>
+<li class="cls amber mover" style="--c:1;--s:3;--l:1" data-to="1,6"><b>MATH<br>1013</b></li>
+<li class="cls blue" style="--c:2;--s:0;--l:1"><b>COMP<br>1100</b></li>
+<li class="cls teal" style="--c:2;--s:1;--l:1"><b>Study<br>crew</b></li>
+<li class="cls pink" style="--c:2;--s:5;--l:1"><b>STAT<br>1003</b></li>
+<li class="cls amber" style="--c:3;--s:3;--l:1"><b>MATH<br>1013</b></li>
+<li class="cls blue" data-hit style="--c:3;--s:5;--l:2"><b>COMP<br>1100</b><span>Lab</span></li>
+<li class="cls green" style="--c:4;--s:0;--l:1"><b>ECON<br>1101</b></li>
+<li class="cls pink mover" style="--c:3;--s:6;--l:2" data-to="4,2"><b>STAT<br>1003</b><span>Lab</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="more" id="due" aria-labelledby="more-title">
+<div class="wrap"><h2 id="more-title">Everything else you’d check.</h2></div>
+<ul class="shelf" tabindex="0" aria-label="More of what Unitable does">
+<li>
+<div class="phone"><picture><source type="image/avif" srcset="/assets/img/due-600.avif 600w, /assets/img/due-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/due.webp" width="600" height="1304" loading="lazy" decoding="async" alt="The Due screen: what’s due next, then everything in the next seven days"></picture></div>
+<h3>What’s due next</h3>
+<p>Every assignment, quiz and lab from Canvas, soonest first. Tick them off as you go.</p>
+</li>
+<li id="rooms">
+<div class="phone"><picture><source type="image/avif" srcset="/assets/img/rooms-600.avif 600w, /assets/img/rooms-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/rooms.webp" width="600" height="1304" loading="lazy" decoding="async" alt="The Rooms screen: buildings with free rooms right now"></picture></div>
+<h3>Where there’s an empty room</h3>
+<p>Which rooms are free now or later, how many they seat, and how long you’ve got before someone walks in.</p>
+</li>
+<li>
+<div class="phone"><picture><source type="image/avif" srcset="/assets/img/assess-600.avif 600w, /assets/img/assess-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/assess.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Thursday’s timetable, where a maths assessment takes the place of the lecture at the same time"></picture></div>
+<h3>When a test is on</h3>
+<p>When a test lands on a lecture, the test takes its place on your timetable.</p>
+</li>
+<li id="alerts">
+<div class="phone alerts"><picture><source type="image/avif" srcset="/assets/img/today-600.avif 600w, /assets/img/today-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/today.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Unitable’s Today screen behind three notifications"></picture>
+<ul>
+<li><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#app-icon"/></svg><span><b>STAT1003 Lecture room changed</b>Wed 17 Mar, 2:00 pm · now in Copland Lecture Theatre</span></li>
+<li><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#app-icon"/></svg><span><b>Quiz 2</b>Due Wed 17 Mar, 11:59 pm · STAT1003</span></li>
+<li><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#app-icon"/></svg><span><b>MATH1013 Lecture cancelled</b>Thu 18 Mar, 12:00 pm</span></li>
+</ul>
+</div>
+<h3>When something changes</h3>
+<p>A cancelled class, a new room, a quiz due tomorrow. You hear before you’ve walked across campus.</p>
+</li>
+</ul>
+</section>
+<section class="friends" id="friends" aria-labelledby="friends-title">
+<div class="wrap split flip">
+<div class="copy">
+<h2 id="friends-title">See who’s free.</h2>
+<p class="sub">Add your friends and you’ll know who’s free right now, and when you all are. No more timetable screenshots in the group chat.</p>
+<h3 id="groups">Get everyone in one place</h3>
+<p>Make a group for your study crew, club or flatmates. Whatever you plan lands on everyone’s timetable.</p>
+<h3 id="nudge">Then give them a nudge</h3>
+<p>One tap and their phone buzzes. They can’t be spammed, and you choose what each friend sees.</p>
+</div>
+<div class="board" id="board">
+<p class="board-line" id="together" role="status"><b>Everyone’s</b> free <b>12 – 2 pm</b></p>
+<p class="board-sub" id="board-sub">Tap a friend to leave them out.</p>
+<div class="lanes">
+<div class="spans" aria-hidden="true"><i style="left:0%;width:10%"></i><i style="left:40%;width:20%"></i><i style="left:90%;width:10%"></i></div>
+<div class="line" aria-hidden="true"></div>
+<ul>
+<li data-n="You" data-busy="9-11,14-15" style="--p:#e6e8eb"><span class="who"><i class="you">AL</i>You</span><span class="rail"><i style="left:10%;width:20%"></i><i style="left:60%;width:10%"></i></span></li>
+<li data-n="Priya" data-busy="11-12,16-17" style="--p:#b8891a"><button class="who" type="button" aria-pressed="true"><i>PN</i>Priya</button><span class="rail"><i style="left:30%;width:10%"></i><i style="left:80%;width:10%"></i></span><button class="poke" type="button">Nudge<span class="vh"> Priya</span></button></li>
+<li data-n="Mia" data-busy="9-10,14-15" style="--p:#8a5cd6"><button class="who" type="button" aria-pressed="true"><i>MC</i>Mia</button><span class="rail"><i style="left:10%;width:10%"></i><i style="left:60%;width:10%"></i></span><button class="poke" type="button">Nudge<span class="vh"> Mia</span></button></li>
+<li data-n="Sam" data-busy="9-10,15-16" style="--p:#c2569a"><button class="who" type="button" aria-pressed="true"><i>ST</i>Sam</button><span class="rail"><i style="left:10%;width:10%"></i><i style="left:70%;width:10%"></i></span><button class="poke" type="button">Nudge<span class="vh"> Sam</span></button></li>
+<li data-n="Ben" data-busy="" style="--p:#a2703f"><button class="who" type="button" aria-pressed="true"><i>BO</i>Ben</button><span class="rail"></span><button class="poke" type="button">Nudge<span class="vh"> Ben</span></button></li>
+</ul>
+</div>
+<p class="axis" aria-hidden="true"><span>8 am</span><span>10</span><span>12 pm</span><span>2</span><span>4</span><span>6 pm</span></p>
+<div class="toast" id="toast" role="status"></div>
+</div>
+</div>
+</section>
+<section class="yours" id="yours" aria-labelledby="yours-title">
+<div class="wrap split">
+<div class="copy">
+<h2 id="yours-title">Make it yours.</h2>
+<p class="sub">Rename your courses, mix your own colours, tint the whole app and put the tabs in your order. It follows you to every device.</p>
+<div class="swatches" role="group" aria-label="Try a colour on this page" hidden>
+<button type="button" data-look="" aria-pressed="true" style="--s:#3a3c42"><i></i>Graphite</button>
+<button type="button" data-look="navy" aria-pressed="false" style="--s:#2f6feb"><i></i>Navy</button>
+<button type="button" data-look="fern" aria-pressed="false" style="--s:#2e9d5b"><i></i>Fern</button>
+<button type="button" data-look="plum" aria-pressed="false" style="--s:#cf4183"><i></i>Plum</button>
+</div>
+<p class="note js-only">Try one. This page wears it too.</p>
+</div>
+<div class="fan">
+<div class="phone" data-look=""><picture><source type="image/avif" srcset="/assets/img/today-600.avif 600w, /assets/img/today-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/today.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Unitable in graphite, its usual colour"></picture></div>
+<div class="phone" data-look="navy"><picture><source type="image/avif" srcset="/assets/img/yours1-600.avif 600w, /assets/img/yours1-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/yours1.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Unitable with a navy surface"></picture></div>
+<div class="phone" data-look="fern"><picture><source type="image/avif" srcset="/assets/img/yours2-600.avif 600w, /assets/img/yours2-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/yours2.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Unitable in green, with roomier classes and renamed courses"></picture></div>
+<div class="phone" data-look="plum"><picture><source type="image/avif" srcset="/assets/img/yours3-600.avif 600w, /assets/img/yours3-900.avif 900w" sizes="(min-width: 901px) 300px, 70vw"><img src="/assets/img/yours3.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Unitable in plum, with the tabs in a different order"></picture></div>
+</div>
+</div>
+</section>
+<section class="mac" id="mac" aria-labelledby="mac-title">
+<div class="wrap">
+<div class="mac-head">
+<h2 id="mac-title">On your Mac, too.</h2>
+<p class="sub">Your day beside your week, with keyboard shortcuts to get around. The same TestFlight link gets you both.</p>
+</div>
+<picture>
+<source type="image/avif" srcset="/assets/img/mac-1200.avif 1200w, /assets/img/mac-2400.avif 2400w" sizes="(min-width: 1240px) 1160px, 92vw">
+<img class="window" src="/assets/img/mac.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="Unitable on a Mac: a sidebar, today’s classes, and the whole week beside them">
+</picture>
+</div>
+</section>
 <section class="unis" id="unis" aria-labelledby="unis-title">
-  <div class="unis-pin">
-    <div class="wrap">
-      <div class="unis-copy">
-        <h2 id="unis-title" class="huge" data-lines><span class="ln dim"><span>Launching at ANU.</span></span><span class="ln"><span>Built for every</span></span><span class="ln"><span>university.</span></span></h2>
-        <p class="sub" data-rise="1">ANU’s classes, buildings and semester dates are in already. Want your uni next? Tell us where you study.</p>
-        <div class="cta" data-rise="2"><a class="btn" href="mailto:hello@unitable.net?subject=Bring%20Unitable%20to%20my%20uni&amp;body=I%20study%20at%3A%20">Ask for your uni</a></div>
-        <p class="note" data-rise="3">Unitable is independent, and isn’t affiliated with ANU.</p>
-      </div>
-    </div>
-    <img class="tiles" src="/assets/stills/field.webp" width="1320" height="1920" alt="" loading="lazy" decoding="async">
-  </div>
+<div class="unis-slab">
+<h2 id="unis-title">Launching at ANU.<br>Built for every university.</h2>
+<div>
+<p>ANU’s classes, buildings and semester dates are in already. Want your uni next? Tell us where you study.</p>
+<a class="btn" href="mailto:hello@unitable.net?subject=Bring%20Unitable%20to%20my%20uni&amp;body=I%20study%20at%3A%20">Ask for your uni</a>
+<p class="small-print">Unitable is independent, and isn’t affiliated with ANU.</p>
+</div>
+</div>
 </section>
-
-<section class="start over" aria-labelledby="start-title">
-  <div class="wrap start-grid">
-    <div class="start-head">
-      <h2 id="start-title" class="huge" data-lines><span class="ln"><span>Set up</span></span><span class="ln"><span>before your</span></span><span class="ln"><span>coffee’s ready.</span></span></h2>
-      <p class="sub" data-rise="1">Connect once. After that Unitable keeps everything current on its own.</p>
-    </div>
-    <ol class="day">
-      <li class="day-slab" style="--a:#2f6feb;--i:#86aeff;--f:#1e2b45"><h3>Sign in with your uni email</h3><p>We email you a 6-digit code. There’s no new password to remember.</p></li>
-      <li class="day-slab tall" style="--a:#d9822b;--i:#ffb866;--f:#37291b"><h3>Connect MyTimetable and Canvas</h3><p>Sign in to them inside Unitable and it finds your calendar links for you.</p></li>
-      <li class="day-gap" aria-hidden="true">The rest of your day</li>
-      <li class="day-slab" style="--a:#2e9d5b;--i:#6ad89a;--f:#1a3324"><h3>Done</h3><p>Changes show up by themselves, and you’re told when a class moves.</p></li>
-      <li class="day-now" aria-hidden="true"></li>
-    </ol>
-  </div>
+<section class="start" aria-labelledby="start-title">
+<div class="wrap">
+<h2 id="start-title">Set up before your coffee’s ready.</h2>
+<ol class="steps">
+<li class="blue"><h3>Sign in with your uni email</h3><p>We email you a 6-digit code. There’s no new password to remember.</p></li>
+<li class="amber"><h3>Connect MyTimetable and Canvas</h3><p>Sign in to them inside Unitable and it finds your calendar links for you.</p></li>
+<li class="green"><h3>Done</h3><p>Changes show up by themselves, and you’re told when a class moves.</p></li>
+</ol>
+</div>
 </section>
-
-<section class="private over" id="privacy" aria-labelledby="privacy-title">
-  <div class="wrap">
-    <h2 id="privacy-title" class="huge" data-lines><span class="ln"><span>Yours,</span></span><span class="ln"><span>and only yours.</span></span></h2>
-    <p class="sub" data-rise="1">Your timetable says where you are all day. We treat it that way.</p>
-    <dl class="vows">
-      <div data-rise="0"><dt>Your uni password never reaches us</dt><dd>You sign in on your uni’s own pages. If you let your device remember the password, it stays in that device’s Keychain.</dd></div>
-      <div data-rise="1"><dt>Links are encrypted</dt><dd>Your calendar links are stored encrypted and never shown again, not even to you.</dd></div>
-      <div data-rise="0"><dt>You decide what friends see</dt><dd>Nothing is shared until you add a friend and choose what they can see.</dd></div>
-      <div data-rise="1"><dt>No tracking</dt><dd>No ads, no analytics and no data sold. This site doesn’t track you either.</dd></div>
-      <div data-rise="0"><dt>Stored in Australia</dt><dd>Your data lives on servers in Sydney.</dd></div>
-      <div data-rise="1"><dt>Delete it all, any time</dt><dd>One button in Settings removes your account and everything in it. Read the <a href="/privacy/">privacy policy</a>.</dd></div>
-    </dl>
-  </div>
+<section class="private" id="privacy" aria-labelledby="privacy-title">
+<div class="wrap">
+<h2 id="privacy-title">Yours, and only yours.</h2>
+<p class="sub">Your timetable says where you are all day. We treat it that way.</p>
+<dl class="vows">
+<div><dt>Your uni password never reaches us</dt><dd>You sign in on your uni’s own pages. If you let your device remember the password, it stays in that device’s Keychain.</dd></div>
+<div><dt>Links are encrypted</dt><dd>Your calendar links are stored encrypted and never shown again, not even to you.</dd></div>
+<div><dt>You decide what friends see</dt><dd>Nothing is shared until you add a friend and choose what they can see.</dd></div>
+<div><dt>No tracking</dt><dd>No ads, no analytics and no data sold. This site doesn’t track you either.</dd></div>
+<div><dt>Stored in Australia</dt><dd>Your data lives on servers in Sydney.</dd></div>
+<div><dt>Delete it all, any time</dt><dd>One button in Settings removes your account and everything in it. Read the <a href="/privacy/">privacy policy</a>.</dd></div>
+</dl>
+</div>
 </section>
-
-<section class="ask over" id="faq" aria-labelledby="faq-title">
-  <div class="wrap narrow">
-    <h2 id="faq-title" class="huge" data-lines><span class="ln"><span>Questions</span></span></h2>
-    <div class="faq">
-      <details><summary>Which universities does it work with?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>ANU first. Unitable is built so other universities can be added, so <a href="mailto:hello@unitable.net?subject=Bring%20Unitable%20to%20my%20uni">tell us where you study</a> if you’d like yours next.</p></details><details><summary>Is it made by ANU?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Unitable is an independent app made by an ANU student. It isn’t affiliated with or endorsed by the Australian National University.</p></details><details><summary>How does it get my timetable?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>MyTimetable and Canvas both give every student a private calendar link. You sign in once inside Unitable, it finds those links, and it checks them for changes from then on.</p></details><details><summary>How do I join the beta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Unitable is on TestFlight, Apple’s app for trying apps before they’re on the App Store. Tap “Get the beta” on your iPhone or Mac. If you don’t have TestFlight yet, the App Store will offer it first; then install Unitable from it.</p></details><details><summary>Is there an Android version?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>It’s coming. iPhone and Mac are first.</p></details><details><summary>Can my friends see my timetable?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Only if you let them. When you add a friend you choose what they see: nothing, just when you’re busy, or your whole timetable, and you can change it any time. Joining a group shares when you’re free and busy with the people in it.</p></details><details><summary>What does it cost?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Unitable is free. The one paid extra is an optional calendar link, $2.99 a year, if you also want your classes in another calendar app.</p></details>
-    </div>
-  </div>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+<div class="wrap split-faq">
+<h2 id="faq-title">Questions</h2>
+<div>
+<details name="faq"><summary>Which universities does it work with?</summary><p>ANU first. Unitable is built so other universities can be added, so <a href="mailto:hello@unitable.net?subject=Bring%20Unitable%20to%20my%20uni">tell us where you study</a> if you’d like yours next.</p></details>
+<details name="faq"><summary>Is it made by ANU?</summary><p>No. Unitable is an independent app made by an ANU student. It isn’t affiliated with or endorsed by the Australian National University.</p></details>
+<details name="faq"><summary>How does it get my timetable?</summary><p>MyTimetable and Canvas both give every student a private calendar link. You sign in once inside Unitable, it finds those links, and it checks them for changes from then on.</p></details>
+<details name="faq"><summary>How do I join the beta?</summary><p>Unitable is on TestFlight, Apple’s app for trying apps before they’re on the App Store. Tap “Get the beta” on your iPhone or Mac. If you don’t have TestFlight yet, the App Store will offer it first; then install Unitable from it.</p></details>
+<details name="faq"><summary>Is there an Android version?</summary><p>It’s coming. iPhone and Mac are first.</p></details>
+<details name="faq"><summary>Can my friends see my timetable?</summary><p>Only if you let them. When you add a friend you choose what they see: nothing, just when you’re busy, or your whole timetable, and you can change it any time. Joining a group shares when you’re free and busy with the people in it.</p></details>
+<details name="faq"><summary>What does it cost?</summary><p>Unitable is free. The one paid extra is an optional calendar link, $2.99 a year, if you also want your classes in another calendar app.</p></details>
+</div>
+</div>
 </section>
-
-<section class="closing over" aria-labelledby="closing-title">
-  <div class="wrap closing-grid">
-    <div>
-      <h2 id="closing-title" class="huge" data-lines><span class="ln dim"><span>Your uni day,</span></span><span class="ln"><span>answered.</span></span></h2>
-      <p class="sub" data-rise="1">Free for ANU students on iPhone and Mac. It takes about a minute to get from TestFlight.</p>
-      <div class="cta" data-rise="2"><a class="btn" href="https://testflight.apple.com/join/YDuWd1f5">Get the beta on TestFlight</a></div>
-    </div>
-    <div class="qr-card" data-rise="2">
-      <svg class="qr" viewBox="0 0 29 29" role="img" aria-label="QR code for the Unitable TestFlight link" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z"/></svg>
-      <p>On a computer? Point your iPhone’s camera here.</p>
-    </div>
-  </div>
+<section class="closing" aria-labelledby="closing-title">
+<div class="wrap">
+<div>
+<h2 id="closing-title"><span class="dim">Your uni day,</span><br>answered.</h2>
+<p class="sub">Free for ANU students on iPhone and Mac. It takes about a minute to get from TestFlight.</p>
+<a class="btn" href="https://testflight.apple.com/join/YDuWd1f5">Get the beta on TestFlight</a>
+</div>
+<figure class="qr">
+<svg viewBox="0 0 29 29" role="img" aria-label="QR code for the Unitable TestFlight link" shape-rendering="crispEdges"><path d="M0 0h7v1H0zM9 0h1v1H9zM12 0h1v1H12zM15 0h1v1H15zM17 0h3v1H17zM22 0h7v1H22zM0 1h1v1H0zM6 1h1v1H6zM8 1h1v1H8zM11 1h5v1H11zM17 1h3v1H17zM22 1h1v1H22zM28 1h1v1H28zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM9 2h2v1H9zM12 2h1v1H12zM18 2h1v1H18zM20 2h1v1H20zM22 2h1v1H22zM24 2h3v1H24zM28 2h1v1H28zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM9 3h1v1H9zM11 3h5v1H11zM18 3h3v1H18zM22 3h1v1H22zM24 3h3v1H24zM28 3h1v1H28zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h1v1H8zM10 4h1v1H10zM18 4h2v1H18zM22 4h1v1H22zM24 4h3v1H24zM28 4h1v1H28zM0 5h1v1H0zM6 5h1v1H6zM12 5h1v1H12zM14 5h6v1H14zM22 5h1v1H22zM28 5h1v1H28zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h7v1H22zM9 7h3v1H9zM13 7h3v1H13zM17 7h3v1H17zM0 8h1v1H0zM2 8h1v1H2zM4 8h1v1H4zM6 8h1v1H6zM9 8h1v1H9zM11 8h3v1H11zM15 8h1v1H15zM17 8h2v1H17zM24 8h1v1H24zM27 8h1v1H27zM1 9h1v1H1zM3 9h2v1H3zM12 9h2v1H12zM15 9h2v1H15zM20 9h3v1H20zM25 9h1v1H25zM28 9h1v1H28zM0 10h1v1H0zM2 10h2v1H2zM6 10h1v1H6zM9 10h1v1H9zM12 10h1v1H12zM17 10h1v1H17zM21 10h2v1H21zM24 10h1v1H24zM26 10h3v1H26zM1 11h2v1H1zM4 11h2v1H4zM7 11h4v1H7zM13 11h1v1H13zM16 11h2v1H16zM19 11h1v1H19zM21 11h2v1H21zM27 11h1v1H27zM0 12h3v1H0zM6 12h1v1H6zM8 12h2v1H8zM11 12h1v1H11zM13 12h5v1H13zM20 12h4v1H20zM25 12h1v1H25zM27 12h2v1H27zM1 13h3v1H1zM5 13h1v1H5zM7 13h5v1H7zM13 13h2v1H13zM17 13h1v1H17zM20 13h3v1H20zM25 13h1v1H25zM28 13h1v1H28zM0 14h1v1H0zM5 14h3v1H5zM9 14h3v1H9zM14 14h1v1H14zM16 14h3v1H16zM20 14h2v1H20zM23 14h1v1H23zM25 14h1v1H25zM27 14h2v1H27zM1 15h4v1H1zM8 15h3v1H8zM12 15h3v1H12zM16 15h3v1H16zM20 15h2v1H20zM23 15h1v1H23zM25 15h1v1H25zM27 15h1v1H27zM3 16h2v1H3zM6 16h2v1H6zM10 16h1v1H10zM12 16h2v1H12zM15 16h3v1H15zM19 16h5v1H19zM25 16h1v1H25zM27 16h2v1H27zM1 17h1v1H1zM5 17h1v1H5zM8 17h2v1H8zM13 17h1v1H13zM16 17h1v1H16zM21 17h2v1H21zM25 17h2v1H25zM28 17h1v1H28zM0 18h1v1H0zM4 18h1v1H4zM6 18h1v1H6zM9 18h1v1H9zM11 18h1v1H11zM13 18h1v1H13zM17 18h1v1H17zM20 18h1v1H20zM23 18h2v1H23zM27 18h2v1H27zM1 19h1v1H1zM3 19h1v1H3zM5 19h1v1H5zM8 19h1v1H8zM12 19h2v1H12zM15 19h1v1H15zM17 19h4v1H17zM25 19h1v1H25zM27 19h1v1H27zM0 20h1v1H0zM2 20h2v1H2zM6 20h1v1H6zM9 20h9v1H9zM20 20h5v1H20zM8 21h2v1H8zM11 21h4v1H11zM16 21h1v1H16zM20 21h1v1H20zM24 21h1v1H24zM26 21h3v1H26zM0 22h7v1H0zM10 22h3v1H10zM19 22h2v1H19zM22 22h1v1H22zM24 22h2v1H24zM27 22h2v1H27zM0 23h1v1H0zM6 23h1v1H6zM10 23h2v1H10zM13 23h2v1H13zM16 23h3v1H16zM20 23h1v1H20zM24 23h2v1H24zM27 23h2v1H27zM0 24h1v1H0zM2 24h3v1H2zM6 24h1v1H6zM8 24h3v1H8zM14 24h5v1H14zM20 24h5v1H20zM0 25h1v1H0zM2 25h3v1H2zM6 25h1v1H6zM10 25h1v1H10zM12 25h2v1H12zM16 25h1v1H16zM19 25h1v1H19zM23 25h2v1H23zM26 25h3v1H26zM0 26h1v1H0zM2 26h3v1H2zM6 26h1v1H6zM8 26h4v1H8zM13 26h1v1H13zM16 26h2v1H16zM23 26h3v1H23zM28 26h1v1H28zM0 27h1v1H0zM6 27h1v1H6zM9 27h1v1H9zM14 27h1v1H14zM17 27h4v1H17zM23 27h1v1H23zM27 27h1v1H27zM0 28h7v1H0zM8 28h1v1H8zM10 28h2v1H10zM13 28h1v1H13zM15 28h3v1H15zM19 28h3v1H19zM23 28h3v1H23zM27 28h2v1H27z"/></svg>
+<figcaption>On a computer? Point your iPhone’s camera here.</figcaption>
+</figure>
+</div>
 </section>
-
 </main>
-
-<footer class="over">
-  <div class="wrap">
-    <span class="grow">© 2026 Unitable. Not affiliated with the Australian National University.</span>
-    <a href="/privacy/">Privacy</a>
-    <a href="/bot/">For uni IT</a>
-    <a href="mailto:hello@unitable.net">hello@unitable.net</a>
-  </div>
+<footer>
+<div class="wrap">
+<span>© 2026 Unitable. Not affiliated with the Australian National University.</span>
+<a href="/privacy/">Privacy</a>
+<a href="/bot/">For uni IT</a>
+<a href="mailto:hello@unitable.net">hello@unitable.net</a>
+</div>
 </footer>
-
+<script>(()=>{const c=(e,t=document)=>t.querySelector(e),m=(e,t=document)=>[...t.querySelectorAll(e)],b=matchMedia("(prefers-reduced-motion: reduce)"),r=c("#ribbon"),z=c("#answer"),F=c("#answer-sub"),X=c("#clock"),y=420,E=1439;let k=200;const $=e=>(e<=1080?(e-y)/60:e<=1380?11+(e-1080)/300:12+(e-1380)/60)*k,U=e=>{const t=e/k;return t<=11?y+t*60:t<=12?1080+(t-11)*300:1380+(t-12)*60},q=e=>`${(Math.floor(e/60)+11)%12+1}:${String(e%60).padStart(2,"0")}`,f=e=>e<60?`${e} min`:e%60?`${Math.floor(e/60)} h ${e%60} min`:`${e/60} h`;function Y(e){return e<540?[["blue","COMP1100","in",f(540-e)],"Lecture \xB7 Kambri Cultural Centre Cinema"]:e<600?[["blue","COMP1100","ends in",f(600-e)],"Kambri Cultural Centre Cinema, then COMP1100 revision at 10 am"]:e<660?[["teal","Revision","ends in",f(660-e)],"Chifley Library with your study crew, then free until 2 pm"]:e<720?[["","","Free until","2 pm"],"Mia, Sam and Ben are free now. Everyone is from 12."]:e<840?[["","","Free until","2 pm"],"Priya, Mia, Sam and Ben are free too"]:e<900?[["pink","STAT1003","ends in",f(900-e)],"Copland Lecture Theatre, your last class today"]:e<1080?[["","","Done for","the day"],`Quiz 2 for STAT1003 is due in ${f(1439-e)}`]:e>=E?[["","Quiz 2","due","now","red"],"STAT1003 \xB7 tonight, 11:59 pm"]:[["","Quiz 2","due in",f(1439-e),"red"],"STAT1003 \xB7 tonight, 11:59 pm"]}const I=m(".slab").map(e=>({el:e,a:+e.dataset.a,b:+e.dataset.b,is:""})),N=m(".asks button");let v=-1;function x(){const e=Math.min(E,Math.max(y,Math.round(U(r.scrollLeft))));if(e===v)return;v=e;const[[t,s,a,d,u=""],n]=Y(e);z.replaceChildren(...s?[Object.assign(document.createElement("b"),{className:t,textContent:s})," "]:[],a+" ",Object.assign(document.createElement("b"),{className:u,textContent:d})),F.textContent!==n&&(F.textContent=n),X.textContent=q(e);for(const o of I){const l=e>=o.b?"past":e>=o.a?"live":"";l!==o.is&&(o.is&&o.el.classList.remove(o.is),l&&o.el.classList.add(l),o.is=l)}r.setAttribute("aria-valuenow",e),r.setAttribute("aria-valuetext",`${q(e)} ${e<720?"am":"pm"}. ${z.textContent}. ${n}`);const i=e<660?0:e<840?1:e>=1080?2:-1;N.forEach((o,l)=>{const h=String(l===i);o.getAttribute("aria-pressed")!==h&&o.setAttribute("aria-pressed",h)})}let p=0;const L=()=>{cancelAnimationFrame(p),p=0};function B(e,t){L();const s=r.scrollLeft,a=$(e);if(b.matches||Math.abs(a-s)<1){r.scrollLeft=a;return}const d=t||Math.min(1500,500+Math.abs(a-s)*.45),u=performance.now(),n=i=>{const o=Math.min(1,Math.max(0,(i-u)/d));r.scrollLeft=s+(a-s)*(o<.5?4*o**3:1-(2-2*o)**3/2),p=o<1?requestAnimationFrame(n):0};p=requestAnimationFrame(n)}const H=()=>{k=I[0].el.offsetWidth+6};H(),r.addEventListener("scroll",x,{passive:!0});for(const e of["wheel","touchstart"])r.addEventListener(e,L,{passive:!0});let K=innerWidth;addEventListener("resize",()=>{if(innerWidth===K)return;K=innerWidth;const e=v;H(),L(),r.scrollLeft=$(e)}),N.forEach(e=>e.addEventListener("click",()=>B(+e.dataset.t))),r.addEventListener("keydown",e=>{const t={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:60,PageDown:-60}[e.key],s=t?v+t:e.key==="Home"?y:e.key==="End"?E:null;s===null||e.metaKey||e.ctrlKey||e.altKey||(e.preventDefault(),L(),r.scrollLeft=$(Math.min(E,Math.max(y,s))),x())}),r.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;L(),r.setPointerCapture(e.pointerId),r.classList.add("held");let t=e.clientX,s=e.timeStamp,a=0;const d=n=>{const i=t-n.clientX,o=Math.max(1,n.timeStamp-s);r.scrollLeft+=i,a=a*.6+i/o*.4,t=n.clientX,s=n.timeStamp},u=n=>{if(r.removeEventListener("pointermove",d),r.classList.remove("held"),b.matches||n.timeStamp-s>60||Math.abs(a)<.1)return;let i=performance.now(),o=r.scrollLeft;const l=h=>{const Q=Math.min(40,h-i);i=h,o+=a*Q,r.scrollLeft=o,a*=Math.exp(-Q/325),p=Math.abs(a)>.02?requestAnimationFrame(l):0};p=requestAnimationFrame(l)};r.addEventListener("pointermove",d),r.addEventListener("lostpointercapture",u,{once:!0})}),x(),b.matches||setTimeout(()=>{v<530&&!r.matches(".held")&&B(580,1700)},350);const g=c("#grid"),A=c(".grid-card"),T=c("#arrange"),G=c("#clashes"),R=m(".mover").map(e=>({el:e,from:[e.style.getPropertyValue("--c"),e.style.getPropertyValue("--s")],to:e.dataset.to.split(",")})),V=e=>{g.classList.toggle("clash",!e),A.classList.toggle("sorted",e);for(const t of R){const[s,a]=e?t.to:t.from;t.el.style.setProperty("--c",s),t.el.style.setProperty("--s",a)}G.textContent=e?"No clashes":"2 clashes",T.textContent=e?"Put them back":"Auto-arrange this week"};V(!1),T.hidden=!1;let P=!1;if(T.addEventListener("click",()=>{P=!P,g.classList.remove("land"),V(P);for(const t of R)t.el.classList.add("up"),setTimeout(()=>t.el.classList.remove("up"),420);A.getBoundingClientRect().top>innerHeight*.55&&A.scrollIntoView({behavior:b.matches?"auto":"smooth",block:"center"})}),!b.matches&&"IntersectionObserver"in window&&g.getBoundingClientRect().top>innerHeight){m(".cls").sort((t,s)=>t.style.getPropertyValue("--s")-s.style.getPropertyValue("--s")).forEach((t,s)=>t.style.setProperty("--n",s)),g.classList.add("wait");const e=new IntersectionObserver(([t])=>{t.isIntersecting&&(g.classList.replace("wait","land"),e.disconnect())},{rootMargin:"0px 0px -28% 0px"});e.observe(g)}const D=m("#board li").map(e=>({el:e,name:e.dataset.n,busy:e.dataset.busy.split(",").filter(Boolean).map(t=>t.split("-").map(Number)),on:!0})),S=c(".spans"),J=c("#together"),Z=c("#board-sub"),C=e=>`${(e+11)%12+1}`,w=e=>e<12?"am":"pm",_=(e,t)=>w(e)===w(t)?`${C(e)} \u2013 ${C(t)} ${w(t)}`:`${C(e)} ${w(e)} \u2013 ${C(t)} ${w(t)}`;function ee(){const e=D.filter(n=>n.on),t=[];for(let n=8;n<18;n++){if(e.some(o=>o.busy.some(([l,h])=>n>=l&&n<h)))continue;const i=t.at(-1);i&&i[1]===n?i[1]++:t.push([n,n+1])}for(;S.children.length<t.length;)S.append(document.createElement("i"));[...S.children].forEach((n,i)=>{const o=t[i];n.style.opacity=o?1:0,o&&(n.style.left=(o[0]-8)*10+"%",n.style.width=(o[1]-o[0])*10+"%")});const s=t.filter(n=>n[0]>=10||n[1]>10).sort((n,i)=>i[1]-i[0]-(n[1]-n[0]))[0],a=e.slice(1).map(n=>n.name),d=a.length===4?"Everyone\u2019s":a.length>1?`${a.length+1} of you`:a.length?`You and ${a[0]}`:"You\u2019re",u=n=>Object.assign(document.createElement("b"),{textContent:n});J.replaceChildren(u(d)," free ",u(_(...s))),Z.textContent=a.length===4?"Tap a friend to leave them out.":"Tap again to bring them back."}const O=c("#toast");let W=0;for(const e of D.slice(1)){const t=c(".who",e.el),s=c(".poke",e.el);t.addEventListener("click",()=>{e.on=!e.on,e.el.classList.toggle("out",!e.on),t.setAttribute("aria-pressed",e.on),ee()}),s.addEventListener("click",()=>{clearTimeout(W),O.innerHTML=c(".alerts li svg").outerHTML+`<span><b>Alex nudged you</b>Tap to see when you\u2019re both free. That\u2019s what ${e.name} gets.</span>`,O.classList.add("show"),e.el.classList.add("buzz"),s.disabled=!0,s.firstChild.data="Nudged",navigator.vibrate?.([20,60,20]),W=setTimeout(()=>O.classList.remove("show"),3600),setTimeout(()=>{e.el.classList.remove("buzz"),s.disabled=!1,s.firstChild.data="Nudge"},5e3)})}const j=m(".swatches button"),M=m(".fan .phone"),te=c("meta[name=theme-color]");c(".swatches").hidden=!1;function ne(e){e?document.documentElement.dataset.look=e:delete document.documentElement.dataset.look,j.forEach(s=>s.setAttribute("aria-pressed",s.dataset.look===e));const t=M.findIndex(s=>s.dataset.look===e);M.forEach((s,a)=>s.style.setProperty("--k",(a-t+M.length)%M.length)),te.content={navy:"#0f1420",fern:"#101a15",plum:"#1a121d"}[e]||"#121315"}j.forEach(e=>e.addEventListener("click",()=>ne(e.dataset.look)))})();</script>
 </body>
 </html>
